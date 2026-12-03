@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Theme is driven by data-theme on <html> (see src/app/theme.tsx). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Fixed brand values: identical in both themes. */
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --color-lime: #d4ff3a;
+  --color-lime-deep: #8fb800;
+  --color-ink: #111114;
+  --color-heart: #ff4d6d;
+  --color-alert: #c0262d;
+  --color-warn: #ffe8a3;
+  --color-ok: #2e7d32;
+
+  /* Avatar / thumbnail pastels */
+  --color-lavender: #e5d9ff;
+  --color-sky: #cfe3ff;
+  --color-peach: #ffd7c2;
+  --color-mint: #d9f5e3;
+  --color-butter: #ffe8a3;
+
+  --animate-pop: pop 0.8s ease-out forwards;
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    30% {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+}
+
+/* Themed values: Tailwind utilities read the CSS variables below. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-placeholder: var(--placeholder);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-danger: var(--danger);
+  --color-app: var(--app);
+  --color-app-fg: var(--app-text);
+  --color-nav-icon: var(--nav-icon);
+  --color-chip: var(--chip);
+  --color-chip-fg: var(--chip-text);
+  --color-chip-border: var(--chip-border);
+  --color-stage: var(--stage);
+  --color-stage-2: var(--stage-2);
+  --color-stage-muted: var(--stage-muted);
+  --color-dot: var(--dot);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #eceae3;
+  --line: #eeece6;
+  --border: #dedcd5;
+  --border-soft: #e6e4dd;
+  --border-strong: #c9c7bf;
+  --text: #111114;
+  --text-2: #3a3a44;
+  --muted: #55555f;
+  --muted-2: #6b6b75;
+  --placeholder: #8a8a94;
+  --primary: #111114;
+  --on-primary: #ffffff;
+  --panel: #111114;
+  --panel-2: #24242b;
+  --danger: #c0262d;
+  --app: #f6f5f1;
+  --app-text: #111114;
+  --nav-icon: #6b6b75;
+  --chip: #ffffff;
+  --chip-text: #111114;
+  --chip-border: #e6e4dd;
+  --stage: #eceae3;
+  --stage-2: #ffffff;
+  --stage-muted: #55555f;
+  --dot: #111114;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0e12;
+  --surface: #1a1a20;
+  --surface-2: #24242b;
+  --line: #2a2a31;
+  --border: #34343c;
+  --border-soft: #2a2a31;
+  --border-strong: #4a4a54;
+  --text: #f4f4f6;
+  --text-2: #d2d2d8;
+  --muted: #a6a6b0;
+  --muted-2: #8e8e98;
+  --placeholder: #7a7a84;
+  --primary: #f4f4f6;
+  --on-primary: #111114;
+  --panel: #1e1e25;
+  --panel-2: #2e2e36;
+  --danger: #ff6b6b;
+  --app: #0b0b0e;
+  --app-text: #ffffff;
+  --nav-icon: #a7a7b0;
+  --chip: #1c1c22;
+  --chip-text: #ffffff;
+  --chip-border: #1c1c22;
+  --stage: #17171c;
+  --stage-2: #24242b;
+  --stage-muted: #b4b4bd;
+  --dot: #d4ff3a;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  input,
+  textarea {
+    @apply text-fg placeholder:text-placeholder;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* react-toastify: let our own toast content own the look. */
+.Toastify__toast.loop-toast {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  color: inherit;
+  font-family: inherit;
+}
